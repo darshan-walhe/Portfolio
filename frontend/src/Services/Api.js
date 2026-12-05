@@ -389,8 +389,7 @@ export const uploadAccomplishmentImage = (file) => fileToOptimizedDataUrl(file, 
 // ==================================================================
 export const adminLogin = async (email, password) => {
   try {
-    console.log(email);
-    console.log(password);
+
     const res = await fetch(`${API_URL}/api/admin/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
