@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { getAllAccomplishments } from '../../Services/Api';
+import {
+  getAllAccomplishments,
+  getAccomplishmentImageUrl,
+  getCertificateShareUrl,
+} from '../../Services/Api';
+import CopyButton from '../../components/CopyButton';
 
 // ── Animations ──────────────────────────────────────────────
 const fadeInUp = keyframes`
@@ -405,10 +410,17 @@ const CardActions = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+`;
+
+const CardActionGroup = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 `;
 
 const DetailsBtn = styled.button`
@@ -942,15 +954,26 @@ const Accomplishments = () => {
                           {item.certificateImage ? 'View Certificate →' : 'View Details →'}
                         </DetailsBtn>
 
-                        {item.credentialUrl && (
-                          <ExtLink
-                            href={item.credentialUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Credential ↗
-                          </ExtLink>
-                        )}
+                        <CardActionGroup>
+                          {item.id && (
+                            <CopyButton
+                              text={getCertificateShareUrl(item.id)}
+                              label="Copy Link"
+                              ariaLabel={`Copy Link for ${item.title}`}
+                              accent={accent}
+                              sm
+                            />
+                          )}
+                          {item.credentialUrl && (
+                            <ExtLink
+                              href={item.credentialUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Credential ↗
+                            </ExtLink>
+                          )}
+                        </CardActionGroup>
                       </CardActions>
                     </CardBody>
                   </Card>
@@ -1028,29 +1051,51 @@ const Accomplishments = () => {
                 </TagRow>
               )}
 
-              {(selectedItem.credentialUrl || selectedItem.projectUrl) && (
-                <ModalActionRow>
-                  {selectedItem.credentialUrl && (
-                    <PrimaryModalLink
-                      href={selectedItem.credentialUrl}
-                      $accent={activeAccent}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Verify Credential ↗
-                    </PrimaryModalLink>
-                  )}
-                  {selectedItem.projectUrl && (
-                    <SecondaryModalLink
-                      href={selectedItem.projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View Project / Submission ↗
-                    </SecondaryModalLink>
-                  )}
-                </ModalActionRow>
-              )}
+              <ModalActionRow>
+                {selectedItem.id && (
+                  <CopyButton
+                    text={getCertificateShareUrl(selectedItem.id)}
+                    label="Copy Public Link"
+                    ariaLabel={`Copy Public Link for ${selectedItem.title}`}
+                    accent={activeAccent}
+                  />
+                )}
+                {selectedItem.id && (
+                  <SecondaryModalLink
+                    href={`/certificate/${encodeURIComponent(selectedItem.id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Public Page ↗
+                  </SecondaryModalLink>
+                )}
+                {selectedItem.id && selectedItem.certificateImage && (
+                  <SecondaryModalLink
+                    href={getAccomplishmentImageUrl(selectedItem.id, { download: true })}
+                  >
+                    Download Certificate ↓
+                  </SecondaryModalLink>
+                )}
+                {selectedItem.credentialUrl && (
+                  <PrimaryModalLink
+                    href={selectedItem.credentialUrl}
+                    $accent={activeAccent}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Verify Credential ↗
+                  </PrimaryModalLink>
+                )}
+                {selectedItem.projectUrl && (
+                  <SecondaryModalLink
+                    href={selectedItem.projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Project / Submission ↗
+                  </SecondaryModalLink>
+                )}
+              </ModalActionRow>
             </ModalBody>
           </>
         )}

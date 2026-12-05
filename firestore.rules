@@ -8,7 +8,7 @@ service cloud.firestore {
     // ⚠️ Replace the email below with your real admin login email.
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == "REPLACE_WITH_YOUR_ADMIN_EMAIL";
+        && request.auth.token.email == "darshanwalhe1510@gmail.com";
     }
 
     // ── Public portfolio content ─────────────────────────────
