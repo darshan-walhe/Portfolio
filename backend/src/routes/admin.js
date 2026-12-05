@@ -306,6 +306,37 @@ router.delete('/certifications/:id', async (req, res) => {
   }
 });
 
+// ── Accomplishments ────────────────────────────────────────────
+router.post('/accomplishments', async (req, res) => {
+  try {
+    const docRef = await addDoc(collection(db, 'Accomplishments'), req.body);
+    res.json({ id: docRef.id });
+  } catch (error) {
+    console.error('POST /accomplishments error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.put('/accomplishments/:id', async (req, res) => {
+  try {
+    await setDoc(doc(db, 'Accomplishments', req.params.id), req.body, { merge: true });
+    res.json({ message: 'Accomplishment updated' });
+  } catch (error) {
+    console.error('PUT /accomplishments/:id error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.delete('/accomplishments/:id', async (req, res) => {
+  try {
+    await deleteDoc(doc(db, 'Accomplishments', req.params.id));
+    res.json({ message: 'Accomplishment deleted' });
+  } catch (error) {
+    console.error('DELETE /accomplishments/:id error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // ── Analytics ──────────────────────────────────────────────────
 router.get('/analytics', async (req, res) => {
   try {

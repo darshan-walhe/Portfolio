@@ -38,6 +38,10 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /Accomplishments/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
     match /Resume/{docId} {
       allow read: if true;
       allow write: if isAdmin();

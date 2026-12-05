@@ -21,7 +21,7 @@ const Container = styled.nav`
   justify-content: space-between;
   flex-wrap: nowrap;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     flex-wrap: wrap;
   }
   background: ${({ $scrolled }) =>
@@ -40,7 +40,7 @@ const Container = styled.nav`
   transition: all 0.45s cubic-bezier(0.4,0,0.2,1);
 
   /* Tablet */
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     padding: 12px 20px;
     width: 94%;
     top: 10px;
@@ -88,7 +88,7 @@ const Divider = styled.div`
   margin: 0 18px;
   flex-shrink: 0;
 
-  @media (max-width: 768px) { display: none; }
+  @media (max-width: 900px) { display: none; }
 `;
 
 // ── Desktop Links ─────────────────────────────────────────────
@@ -102,7 +102,7 @@ const Links = styled.ul`
   flex: 1;
   justify-content: flex-end;
 
-  @media (max-width: 768px) { display: none; }
+  @media (max-width: 900px) { display: none; }
 `;
 
 const NavLink = styled.a`
@@ -133,7 +133,7 @@ const NavLink = styled.a`
   }
 
   /* Medium screens — shrink padding */
-  @media (max-width: 1024px) {
+  @media (max-width: 1120px) {
     padding: 6px 10px;
     font-size: 0.68rem;
     letter-spacing: 0.08em;
@@ -161,7 +161,7 @@ const Hamburger = styled.button`
     border-color: rgba(34,211,238,0.38);
   }
 
-  @media (max-width: 768px) { display: flex; }
+  @media (max-width: 900px) { display: flex; }
 `;
 
 const Bar = styled.span`
@@ -189,7 +189,7 @@ const Bar = styled.span`
 const MobileMenu = styled.div`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     display: ${({ $open }) => $open ? 'flex' : 'none'};
     flex-direction: column;
     gap: 5px;
@@ -231,7 +231,7 @@ const MobileLink = styled.a`
 `;
 
 // ── Data ─────────────────────────────────────────────────────
-const LINKS = ['Home', 'About', 'Projects', 'Skills', 'Experience', 'Contact'];
+const LINKS = ['Home', 'About', 'Projects', 'Skills', 'Experience', 'Accomplishments', 'Contact'];
 
 // ── Component ─────────────────────────────────────────────────
 const Navbar = () => {

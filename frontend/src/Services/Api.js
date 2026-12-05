@@ -380,6 +380,10 @@ export const uploadProjectImage = (file) => fileToOptimizedDataUrl(file, 1000, 0
 // it's only ever shown at avatar size).
 export const uploadProfileImage = (file) => fileToOptimizedDataUrl(file, 700, 0.85);
 
+// Admin: certificate / accomplishment image (higher max dimension so
+// certificate text stays sharp while remaining safely under 1MiB).
+export const uploadAccomplishmentImage = (file) => fileToOptimizedDataUrl(file, 1400, 0.88);
+
 // ==================================================================
 //                        Admin Authentication
 // ==================================================================
@@ -582,6 +586,61 @@ export const deleteCertification = async (id) => {
     await handleResponse(res, 'Failed to delete certification');
   } catch (error) {
     console.error('deleteCertification error:', error);
+    throw error;
+  }
+};
+
+// ==================================================================
+//                        Accomplishments
+// ==================================================================
+export const getAllAccomplishments = async () => {
+  try {
+    const res = await fetch(`${API_URL}/api/accomplishments`);
+    return await handleResponse(res, 'Failed to fetch accomplishments');
+  } catch (error) {
+    console.error('getAllAccomplishments error:', error);
+    throw error;
+  }
+};
+
+export const insertAccomplishment = async (data) => {
+  try {
+    const res = await fetch(`${API_URL}/api/admin/accomplishments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(data),
+    });
+    const result = await handleResponse(res, 'Failed to create accomplishment');
+    return result.id;
+  } catch (error) {
+    console.error('insertAccomplishment error:', error);
+    throw error;
+  }
+};
+
+export const updateAccomplishment = async (id, data) => {
+  try {
+    const res = await fetch(`${API_URL}/api/admin/accomplishments/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+      body: JSON.stringify(data),
+    });
+    await handleResponse(res, 'Failed to update accomplishment');
+  } catch (error) {
+    console.error('updateAccomplishment error:', error);
+    throw error;
+  }
+};
+
+export const deleteAccomplishment = async (id) => {
+  try {
+    const res = await fetch(`${API_URL}/api/admin/accomplishments/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
+    });
+    await handleResponse(res, 'Failed to delete accomplishment');
+  } catch (error) {
+    console.error('deleteAccomplishment error:', error);
     throw error;
   }
 };
