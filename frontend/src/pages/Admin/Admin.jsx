@@ -8,6 +8,7 @@ import SkillsManager          from './managers/SkillsManager';
 import ExperiencesManager     from './managers/ExperiencesManager';
 import EducationManager       from './managers/Educationmanager';
 import CertificationsManager  from './managers/Certificationsmanager';
+import AccomplishmentsManager from './managers/AccomplishmentsManager';
 import AboutManager           from './managers/AboutManager';
 import ResumeManager          from './managers/ResumeManager';
 import ContactManager         from './managers/ContactManager';
@@ -296,6 +297,7 @@ const TABS = [
   { id: 'experiences',     label: 'Experiences',     icon: '◎', group: 'Content'  },
   { id: 'education',       label: 'Education',       icon: '◍', group: 'Content'  },
   { id: 'certifications',  label: 'Certifications',  icon: '◆', group: 'Content'  },
+  { id: 'accomplishments', label: 'Accomplishments', icon: '✦', group: 'Content'  },
   { id: 'about',           label: 'About',           icon: '◐', group: 'Profile'  },
   { id: 'resume',          label: 'Resume',          icon: '⤓', group: 'Profile'  },
   { id: 'contact',         label: 'Contact',         icon: '◑', group: 'Profile'  },
@@ -394,8 +396,9 @@ const Admin = ({ onLogout }) => {
             {activeTab === 'skills'         && <SkillsManager          onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
             {activeTab === 'experiences'    && <ExperiencesManager     onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
             {activeTab === 'education'      && <EducationManager       onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
-            {activeTab === 'certifications' && <CertificationsManager  onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
-            {activeTab === 'about'          && <AboutManager           onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
+            {activeTab === 'certifications'  && <CertificationsManager  onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
+            {activeTab === 'accomplishments' && <AccomplishmentsManager onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
+            {activeTab === 'about'           && <AboutManager           onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
             {activeTab === 'resume'         && <ResumeManager          onDataUpdate={triggerRefresh} refreshTrigger={refreshTrigger} />}
             {activeTab === 'contact'        && <ContactManager         onDataUpdate={triggerRefresh} />}
             {activeTab === 'messages'       && <MessagesManager        onDataUpdate={triggerRefresh} onUnreadChange={setUnread} />}

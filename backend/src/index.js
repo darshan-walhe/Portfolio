@@ -10,6 +10,7 @@ import aboutRouter from './routes/about.js';
 import adminRouter from './routes/admin.js';
 import education from './routes/education.js';
 import certifications from './routes/certifications.js';
+import accomplishmentsRouter from './routes/accomplishments.js';
 import analytics from './routes/analytics.js'
 import resumeRouter from './routes/resume.js';
 import debugRouter from './routes/debug.js';
@@ -43,6 +44,7 @@ app.use('/api/messages', messagesRouter);
 app.use('/api/about', aboutRouter);
 app.use('/api/education', education);
 app.use('/api/certifications', certifications);
+app.use('/api/accomplishments', accomplishmentsRouter);
 app.use('/api/analytics', analytics);
 app.use('/api/resume', resumeRouter);
 app.use('/api/debug', debugRouter);

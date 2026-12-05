@@ -7,6 +7,7 @@ import {
 import {
   getAllProjects, getAllSkills, getAllExperiences,
   getAllMessages, getAllEducation, getAllCertifications,
+  getAllAccomplishments,
 } from '../../../Services/ManageData';
 import { globalCSS } from './Admintheme';
 import { Skel } from './Adminshared';
@@ -375,8 +376,8 @@ const processAnalytics = (events, days) => {
 
 const SECTION_COLORS = {
   home: '#00d4ff', about: '#8b5cf6', projects: '#f472b6',
-  skills: '#10d9a8', experience: '#f59e0b', contact: '#a78bfa',
-  'contact-form': '#ff6b6b',
+  skills: '#10d9a8', experience: '#f59e0b', accomplishments: '#22d3ee',
+  contact: '#a78bfa', 'contact-form': '#ff6b6b',
 };
 const sCol = (s) => SECTION_COLORS[s] || '#00d4ff';
 
@@ -385,8 +386,9 @@ const CARDS = [
   { key: 'skills',         label: 'Skills',          icon: '◉', accent: '#8b5cf6', bg: 'rgba(139,92,246,0.1)',  border: 'rgba(139,92,246,0.18)',  delta: 'listed',    pct: 85 },
   { key: 'experiences',    label: 'Experiences',     icon: '◎', accent: '#f472b6', bg: 'rgba(244,114,182,0.1)', border: 'rgba(244,114,182,0.18)', delta: 'history',   pct: 60 },
   { key: 'education',      label: 'Education',       icon: '◍', accent: '#10d9a8', bg: 'rgba(16,217,168,0.1)',  border: 'rgba(16,217,168,0.18)',  delta: 'academic',  pct: 50 },
-  { key: 'certifications', label: 'Certifications',  icon: '◆', accent: '#f59e0b', bg: 'rgba(245,158,11,0.1)',  border: 'rgba(245,158,11,0.18)',  delta: 'earned',    pct: 65 },
-  { key: 'messages',       label: 'Messages',        icon: '◻', accent: '#a78bfa', bg: 'rgba(167,139,250,0.1)', border: 'rgba(167,139,250,0.18)', delta: 'unread',    pct: 0  },
+  { key: 'certifications',  label: 'Certifications',  icon: '◆', accent: '#f59e0b', bg: 'rgba(245,158,11,0.1)',  border: 'rgba(245,158,11,0.18)',  delta: 'earned',    pct: 65 },
+  { key: 'accomplishments', label: 'Accomplishments', icon: '✦', accent: '#22d3ee', bg: 'rgba(34,211,238,0.1)',  border: 'rgba(34,211,238,0.18)',  delta: 'honors',    pct: 70 },
+  { key: 'messages',        label: 'Messages',        icon: '◻', accent: '#a78bfa', bg: 'rgba(167,139,250,0.1)', border: 'rgba(167,139,250,0.18)', delta: 'unread',    pct: 0  },
 ];
 
 // ── Component ──────────────────────────────────────────────────
@@ -401,20 +403,23 @@ const Dashboard = () => {
   useEffect(() => {
     (async () => {
       try {
-        const [projects, skills, experiences, messages, education, certifications] =
+        const [projects, skills, experiences, messages, education, certifications, accomplishments] =
           await Promise.allSettled([
             getAllProjects(), getAllSkills(), getAllExperiences(),
             getAllMessages(), getAllEducation(), getAllCertifications(),
+            getAllAccomplishments(),
           ]);
-        const p  = projects.status       === 'fulfilled' ? projects.value       : [];
-        const s  = skills.status         === 'fulfilled' ? skills.value         : [];
-        const e  = experiences.status    === 'fulfilled' ? experiences.value    : [];
-        const m  = messages.status       === 'fulfilled' ? messages.value       : [];
-        const ed = education.status      === 'fulfilled' ? education.value      : [];
-        const ce = certifications.status === 'fulfilled' ? certifications.value : [];
+        const p  = projects.status        === 'fulfilled' ? projects.value        : [];
+        const s  = skills.status          === 'fulfilled' ? skills.value          : [];
+        const e  = experiences.status     === 'fulfilled' ? experiences.value     : [];
+        const m  = messages.status        === 'fulfilled' ? messages.value        : [];
+        const ed = education.status       === 'fulfilled' ? education.value       : [];
+        const ce = certifications.status  === 'fulfilled' ? certifications.value  : [];
+        const ac = accomplishments.status === 'fulfilled' ? accomplishments.value : [];
         setData({
           projects: p?.length || 0, skills: s?.length || 0, experiences: e?.length || 0,
           messages: m?.length || 0, education: ed?.length || 0, certifications: ce?.length || 0,
+          accomplishments: ac?.length || 0,
           unread: (m || []).filter(x => !x.read).length,
         });
         setMsgs([...m].sort((a, b) => toMs(b.timestamp) - toMs(a.timestamp)).slice(0, 8));
@@ -444,15 +449,16 @@ const Dashboard = () => {
   const ad = useMemo(() => processAnalytics(rawEvents, days), [rawEvents, days]);
 
   const contentTotal = data
-    ? data.projects + data.skills + data.experiences + data.education + data.certifications
+    ? data.projects + data.skills + data.experiences + data.education + data.certifications + data.accomplishments
     : 0;
 
   const donut = data ? [
-    { label: 'Projects',    pct: contentTotal ? Math.round(data.projects / contentTotal * 100)       : 0, color: '#00d4ff' },
-    { label: 'Skills',      pct: contentTotal ? Math.round(data.skills / contentTotal * 100)         : 0, color: '#8b5cf6' },
-    { label: 'Experiences', pct: contentTotal ? Math.round(data.experiences / contentTotal * 100)    : 0, color: '#f472b6' },
-    { label: 'Education',   pct: contentTotal ? Math.round(data.education / contentTotal * 100)      : 0, color: '#10d9a8' },
-    { label: 'Certs',       pct: contentTotal ? Math.round(data.certifications / contentTotal * 100) : 0, color: '#f59e0b' },
+    { label: 'Projects',        pct: contentTotal ? Math.round(data.projects / contentTotal * 100)        : 0, color: '#00d4ff' },
+    { label: 'Skills',          pct: contentTotal ? Math.round(data.skills / contentTotal * 100)          : 0, color: '#8b5cf6' },
+    { label: 'Experiences',     pct: contentTotal ? Math.round(data.experiences / contentTotal * 100)     : 0, color: '#f472b6' },
+    { label: 'Education',       pct: contentTotal ? Math.round(data.education / contentTotal * 100)       : 0, color: '#10d9a8' },
+    { label: 'Certs',           pct: contentTotal ? Math.round(data.certifications / contentTotal * 100)  : 0, color: '#f59e0b' },
+    { label: 'Accomplishments', pct: contentTotal ? Math.round(data.accomplishments / contentTotal * 100) : 0, color: '#22d3ee' },
   ] : [];
 
   const cards = CARDS.map(c => ({

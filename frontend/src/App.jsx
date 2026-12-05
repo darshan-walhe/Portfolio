@@ -7,6 +7,7 @@ import About from './pages/About/About';
 import Projects from './pages/Projects/Projects';
 import Skills from './pages/Skills/Skills';
 import Experience from './pages/Experience/Experience';
+import Accomplishments from './pages/Accomplishments/Accomplishments';
 import Contact from './pages/Contact/Contact';
 import { trackPageVisit } from './Services/ManageData';
 
@@ -27,6 +28,7 @@ function Portfolio() {
       <Projects />
       <Skills />
       <Experience />
+      <Accomplishments />
       <Contact />
     </>
   );

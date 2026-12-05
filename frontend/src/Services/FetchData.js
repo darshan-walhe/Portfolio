@@ -41,6 +41,9 @@ export const useFirebase = (dataType, category = null) => {
                     case 'certifications':
                         result = await Api.getAllCertifications();
                         break;
+                    case 'accomplishments':
+                        result = await Api.getAllAccomplishments();
+                        break;
                     case 'aboutMe':
                         result = await Api.getAboutMe();
                         break;
