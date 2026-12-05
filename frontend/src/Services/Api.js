@@ -603,6 +603,22 @@ export const getAllAccomplishments = async () => {
   }
 };
 
+export const getAccomplishmentById = async (id) => {
+  try {
+    const res = await fetch(`${API_URL}/api/accomplishments/${encodeURIComponent(id)}`);
+    return await handleResponse(res, 'Failed to fetch certificate');
+  } catch (error) {
+    console.error('getAccomplishmentById error:', error);
+    throw error;
+  }
+};
+
+export const getAccomplishmentImageUrl = (id, { download = false } = {}) =>
+  `${API_URL}/api/accomplishments/${encodeURIComponent(id)}/image${download ? '?download=1' : ''}`;
+
+export const getCertificateShareUrl = (id) =>
+  `${window.location.origin}/certificate/${encodeURIComponent(id)}`;
+
 export const insertAccomplishment = async (data) => {
   try {
     const res = await fetch(`${API_URL}/api/admin/accomplishments`, {

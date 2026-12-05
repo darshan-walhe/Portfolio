@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
 import {
   getAllAccomplishments,
+  getAccomplishmentImageUrl,
+  getCertificateShareUrl,
   insertAccomplishment,
   updateAccomplishment,
   deleteAccomplishment,
   uploadAccomplishmentImage,
 } from '../../../Services/ManageData';
+import CopyButton from '../../../components/CopyButton';
 import {
   Card, TwoCol, Col, SectionTitle, SectionHead,
   FormCol, FormGroup, Label, Helper, Input, TextArea,
@@ -131,6 +134,47 @@ const TwoFieldRow = styled.div`
   gap: 12px;
   @media (max-width: 520px) {
     grid-template-columns: 1fr;
+  }
+`;
+
+const SharePanel = styled.div`
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const ShareLinkRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  code {
+    flex: 1;
+    min-width: 140px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #00d4ff;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 6px 10px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    &:hover { color: #00d4ff; border-color: rgba(0, 212, 255, 0.45); }
   }
 `;
 
@@ -313,6 +357,15 @@ const AccomplishmentsManager = ({ onDataUpdate }) => {
 
                 {item.featured && <Badge color="amber">featured</Badge>}
 
+                <CopyButton
+                  text={getCertificateShareUrl(item.id)}
+                  label="Copy Link"
+                  ariaLabel={`Copy Link for ${item.title}`}
+                  accent="#00d4ff"
+                  sm
+                  onClickStopPropagation
+                />
+
                 <Btn
                   variant="danger"
                   sm
@@ -339,6 +392,48 @@ const AccomplishmentsManager = ({ onDataUpdate }) => {
           <FormCard>
             <form onSubmit={submit}>
               <FormCol>
+
+                {selected?.id && (
+                  <SharePanel>
+                    <Label as="span">Public Shareable Links</Label>
+                    <ShareLinkRow>
+                      <code>{getCertificateShareUrl(selected.id)}</code>
+                      <CopyButton
+                        text={getCertificateShareUrl(selected.id)}
+                        label="Copy Link"
+                        ariaLabel={`Copy Link for ${selected.title}`}
+                        accent="#00d4ff"
+                        sm
+                      />
+                      <a
+                        href={`/certificate/${encodeURIComponent(selected.id)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open ↗
+                      </a>
+                    </ShareLinkRow>
+                    {(selected.certificateImage || imagePreview) && (
+                      <ShareLinkRow>
+                        <code>{getAccomplishmentImageUrl(selected.id)}</code>
+                        <CopyButton
+                          text={getAccomplishmentImageUrl(selected.id)}
+                          label="Copy Image URL"
+                          ariaLabel={`Copy Image URL for ${selected.title}`}
+                          accent="#8b5cf6"
+                          sm
+                        />
+                        <a
+                          href={getAccomplishmentImageUrl(selected.id)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Image ↗
+                        </a>
+                      </ShareLinkRow>
+                    )}
+                  </SharePanel>
+                )}
 
                 {/* Certificate Image Upload */}
                 <FormGroup>

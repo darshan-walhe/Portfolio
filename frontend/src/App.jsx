@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './pages/Hero/Hero';
@@ -11,14 +11,26 @@ import Accomplishments from './pages/Accomplishments/Accomplishments';
 import Contact from './pages/Contact/Contact';
 import { trackPageVisit } from './Services/ManageData';
 
-// Lazy-load Admin pages — they're heavy and only visited occasionally
+// Lazy-load Admin & standalone Certificate pages
 const Admin = lazy(() => import('./pages/Admin/Admin'));
 const AdminLogin = lazy(() => import('./pages/Admin/AdminLogin'));
+const CertificateView = lazy(() => import('./pages/Accomplishments/CertificateView'));
 
 function Portfolio() {
+  const { hash } = useLocation();
+
   // Record one visit per page load — the Dashboard's "Visitors" chart reads
   // these 'visit' events, and nothing was ever sending them before.
   useEffect(() => { trackPageVisit(); }, []);
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [hash]);
 
   return (
     <>
@@ -59,6 +71,22 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Portfolio />} />
+        <Route
+          path="/certificate/:id"
+          element={
+            <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>Loading...</div>}>
+              <CertificateView />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/accomplishments/:id"
+          element={
+            <Suspense fallback={<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>Loading...</div>}>
+              <CertificateView />
+            </Suspense>
+          }
+        />
         <Route
           path="/admin"
           element={
